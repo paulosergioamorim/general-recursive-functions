@@ -148,7 +148,7 @@ Mu-Recursive Operator
 class Mu(GeneralRecursive):
     """
     f: (n+1)-ary function
-    mi(f)(x1,...,xn) = min z st.
+    mu(f)(x1,...,xn) = min z st.
         f(z',x1,...,xn) > 0 for z' < z and
         f(z ,x1,...,xn) = 0
     """
