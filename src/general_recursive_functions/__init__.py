@@ -159,7 +159,7 @@ class Mu(GeneralRecursive):
         self.ninputs = f.ninputs - 1
 
     def __call__(self, *xs: int) -> int:
-        z = int(0)
+        z = 0
         while self.f(*[z, *xs]) != 0:
             z += 1
         return z
