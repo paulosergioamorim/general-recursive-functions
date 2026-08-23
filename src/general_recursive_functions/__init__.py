@@ -28,8 +28,9 @@ class Successor(PrimitiveRecursive):
 
     def __call__(self, *xs: int) -> int:
         assert len(xs) == self.ninputs
-        assert xs[0] >= 0
-        return xs[0] + 1
+        x = xs[0]
+        assert x >= 0
+        return x + 1
 
     def __str__(self) -> str:
         return "S"
@@ -70,8 +71,9 @@ class Proj(PrimitiveRecursive):
 
     def __call__(self, *xs: int) -> int:
         assert len(xs) == self.ninputs
-        assert all([x >= 0 for x in xs])
-        return xs[self.i - 1]
+        x = xs[self.i - 1]
+        assert x >= 0
+        return x
 
     def __str__(self) -> str:
         return f"P^{self.ninputs}_{self.i}"
@@ -127,10 +129,14 @@ class Rho(GeneralRecursive):
         self.ninputs = g.ninputs + 1
 
     def __call__(self, *xs: int) -> int:
+        assert len(xs) == self.ninputs
+        head = xs[0]
+        assert head >= 0
+        tail = xs[1:]
         return (
-            self.g(*xs[1:])
-            if xs[0] == 0
-            else self.h(*[xs[0] - 1, self(*[xs[0] - 1, *xs[1:]]), *xs[1:]])
+            self.g(*tail)
+            if head == 0
+            else self.h(*(head - 1, self(*(head - 1, *tail)), *tail))
         )
 
     def __str__(self) -> str:
