@@ -46,10 +46,11 @@ Lcm = Composition(
     ),
 )
 
+
 def main() -> None:
     xs = range(0, 10)
     for x, y in itertools.product(xs, xs):
-        assert Lcm(x, y) == math.lcm(x,y)
+        assert Lcm(x, y) == math.lcm(x, y)
     print(Lcm)
 
 

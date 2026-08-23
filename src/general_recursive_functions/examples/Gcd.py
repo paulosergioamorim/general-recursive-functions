@@ -39,10 +39,11 @@ Gcd = Composition(
     ),
 )
 
+
 def main() -> None:
     xs = range(0, 10)
     for x, y in itertools.product(xs, xs):
-        assert Gcd(x, y) == math.gcd(x,y)
+        assert Gcd(x, y) == math.gcd(x, y)
     print(Gcd)
 
 

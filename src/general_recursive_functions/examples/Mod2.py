@@ -7,7 +7,7 @@ from general_recursive_functions.examples.Pred import Pred
 from general_recursive_functions.examples.Rest import Rest
 
 
-Mod2 = Composition(Rest, Proj(1,1), Constant(1,2))
+Mod2 = Composition(Rest, Proj(1, 1), Constant(1, 2))
 
 
 def main() -> None:
