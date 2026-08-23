@@ -1,0 +1,47 @@
+[project]
+name = "general-recursive-functions"
+version = "0.1.0"
+description = "Mi-Recursive Functions implementation in Python"
+readme = "README.md"
+authors = [
+    { name = "Paulo Sérgio", email = "pamorimmonico@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+example-add = "general_recursive_functions.examples.Add:main"
+example-doubleit = "general_recursive_functions.examples.DoubleIt:main"
+example-pred = "general_recursive_functions.examples.Pred:main"
+example-sub = "general_recursive_functions.examples.Sub:main"
+example-mul = "general_recursive_functions.examples.Mul:main"
+example-iszero = "general_recursive_functions.examples.IsZero:main"
+example-not = "general_recursive_functions.examples.Not:main"
+example-leq = "general_recursive_functions.examples.Leq:main"
+example-geq = "general_recursive_functions.examples.Geq:main"
+example-exp = "general_recursive_functions.examples.Exp:main"
+example-fac = "general_recursive_functions.examples.Fac:main"
+example-if = "general_recursive_functions.examples.If:main"
+example-and = "general_recursive_functions.examples.And:main"
+example-or = "general_recursive_functions.examples.Or:main"
+example-xor = "general_recursive_functions.examples.Xor:main"
+example-eq = "general_recursive_functions.examples.Eq:main"
+example-less = "general_recursive_functions.examples.Less:main"
+example-gt = "general_recursive_functions.examples.Gt:main"
+example-max = "general_recursive_functions.examples.Max:main"
+example-min = "general_recursive_functions.examples.Min:main"
+example-rest = "general_recursive_functions.examples.Rest:main"
+example-div = "general_recursive_functions.examples.Div:main"
+example-isqrt = "general_recursive_functions.examples.Isqrt:main"
+example-nothalt = "general_recursive_functions.examples.NotHalt:main"
+example-cantor = "general_recursive_functions.examples.Cantor:main"
+example-nand = "general_recursive_functions.examples.Nand:main"
+example-lcm = "general_recursive_functions.examples.Lcm:main"
+example-gcd = "general_recursive_functions.examples.Gcd:main"
+example-zero = "general_recursive_functions.examples.Zero:main"
+example-mod2 = "general_recursive_functions.examples.Mod2:main"
+example-iseven = "general_recursive_functions.examples.IsEven:main"
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.13.0"]
+build-backend = "uv_build"
