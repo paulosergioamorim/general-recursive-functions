@@ -1,26 +1,31 @@
-import math
-
-from general_recursive_functions import Composition, Constant, Mu, Proj
+from general_recursive_functions import Composition, Constant, Proj, Rho, Successor
+from general_recursive_functions.examples.Add import Add
 from general_recursive_functions.examples.Exp import Exp
 from general_recursive_functions.examples.Leq import Leq
-from general_recursive_functions.examples.Sub import Sub
 
 
-Isqrt = Composition(
-    Sub,
-    Mu(
+Isqrt = Rho(
+    Constant(0, 0),
+    Composition(
+        Add,
+        Proj(2, 2),
         Composition(
             Leq,
-            Composition(Exp, Proj(2, 1), Constant(2, 2)),
-            Proj(2, 2),
-        )
+            Composition(Exp, Composition(Successor(), Proj(2, 2)), Constant(2, 2)),
+            Composition(Successor(), Proj(2, 1)),
+        ),
     ),
-    Constant(1, 1),
 )
+"""
+Isqrt(0) = 0
+Isqrt(x+1) = Isqrt(x) + Leq(Exp(Isqrt(x) + 1, 2), x)
+"""
 
 
 def main() -> None:
-    xs = range(0, 100)
+    import math
+
+    xs = range(256)
     for x in xs:
         assert Isqrt(x) == math.isqrt(x)
     print(Isqrt)
