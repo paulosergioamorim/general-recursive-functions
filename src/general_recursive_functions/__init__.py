@@ -1,7 +1,10 @@
+from functools import lru_cache
+
+
 class GeneralRecursive:
     ninputs: int
 
-    def __call__(self, *_: int) -> int:
+    def __call__(self, *args, **kwds) -> int:
         raise NotImplementedError()
 
     def is_primitive_recursive(self) -> bool:
@@ -26,13 +29,12 @@ class Successor(PrimitiveRecursive):
     def __init__(self):
         self.ninputs = 1
 
-    def __call__(self, *xs: int) -> int:
-        assert len(xs) == self.ninputs
-        x = xs[0]
-        assert x >= 0
+    def __call__(self, x: int) -> int:
+        if __debug__:
+            assert x >= 0
         return x + 1
 
-    def __str__(self) -> str:
+    def __repr__(self) -> str:
         return "S"
 
 
@@ -50,10 +52,11 @@ class Constant(PrimitiveRecursive):
         self.k = k
 
     def __call__(self, *xs: int) -> int:
-        assert len(xs) == self.ninputs
+        if __debug__:
+            assert len(xs) == self.ninputs
         return self.k
 
-    def __str__(self) -> str:
+    def __repr__(self) -> str:
         return f"C^{self.ninputs}_{self.k}"
 
 
@@ -70,12 +73,14 @@ class Proj(PrimitiveRecursive):
         self.i = i
 
     def __call__(self, *xs: int) -> int:
-        assert len(xs) == self.ninputs
+        if __debug__:
+            assert len(xs) == self.ninputs
         x = xs[self.i - 1]
-        assert x >= 0
+        if __debug__:
+            assert x >= 0
         return x
 
-    def __str__(self) -> str:
+    def __repr__(self) -> str:
         return f"P^{self.ninputs}_{self.i}"
 
 
@@ -99,13 +104,18 @@ class Composition(GeneralRecursive):
         self.gs = gs
         self.ninputs = gs[0].ninputs
 
-    def __call__(self, *xs: int) -> int:
-        return self.h(*(g(*xs) for g in self.gs))
+    @lru_cache(maxsize=1024)
+    def _eval(self, *xs: int) -> int:
+        args = [g(*xs) for g in self.gs]
+        return self.h(*args)
 
-    def __str__(self) -> str:
+    def __call__(self, *xs: int) -> int:
+        return self._eval(*xs)
+
+    def __repr__(self) -> str:
         if len(self.gs) == 1:
             return f"({self.h} . {self.gs[0]})"
-        return f"({self.h} . ({', '.join([str(g) for g in self.gs])}))"
+        return f"({self.h} . ({', '.join([repr(g) for g in self.gs])}))"
 
     def is_primitive_recursive(self) -> bool:
         return self.h.is_primitive_recursive() and all(
@@ -128,18 +138,39 @@ class Rho(GeneralRecursive):
         self.h = h
         self.ninputs = g.ninputs + 1
 
-    def __call__(self, *xs: int) -> int:
-        assert len(xs) == self.ninputs
+    @lru_cache(maxsize=1024)
+    def _eval(self, *xs: int) -> int:
+        """
+        Implementation with loop instead pure recursion
+        to avoid RecursionError with large entries. Both
+        are equivalent.
+        """
+        if __debug__:
+            assert len(xs) == self.ninputs
         head = xs[0]
-        assert head >= 0
-        tail = xs[1:]
-        return (
-            self.g(*tail)
-            if head == 0
-            else self.h(*(head - 1, self(*(head - 1, *tail)), *tail))
-        )
+        if __debug__:
+            assert head >= 0
+        h = self.h
 
-    def __str__(self) -> str:
+        if len(xs) == 1:
+            """
+            g is a 0-ary function
+            """
+            acc = self.g()
+            for k in range(head):
+                acc = h(k, acc)
+            return acc
+
+        tail = xs[1:]
+        acc = self.g(*tail)
+        for k in range(head):
+            acc = h(k, acc, *tail)
+        return acc
+
+    def __call__(self, *xs: int) -> int:
+        return self._eval(*xs)
+
+    def __repr__(self) -> str:
         return f"\u03c1({self.g}, {self.h})"
 
     def is_primitive_recursive(self) -> bool:
@@ -164,13 +195,18 @@ class Mu(GeneralRecursive):
         self.f = f
         self.ninputs = f.ninputs - 1
 
-    def __call__(self, *xs: int) -> int:
+    @lru_cache(maxsize=1024)
+    def _eval(self, *xs: int) -> int:
         z = 0
-        while self.f(*(z, *xs)) != 0:
+        f = self.f
+        while f(*(z, *xs)) != 0:
             z += 1
         return z
 
-    def __str__(self) -> str:
+    def __call__(self, *xs: int) -> int:
+        return self._eval(*xs)
+
+    def __repr__(self) -> str:
         return f"\u00b5({self.f})"
 
     def is_primitive_recursive(self) -> bool:
