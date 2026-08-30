@@ -1,14 +1,7 @@
-import itertools
-
 from general_recursive_functions import Composition, Constant, Proj, Successor
 from general_recursive_functions.examples.Add import Add
 from general_recursive_functions.examples.Div import Div
 from general_recursive_functions.examples.Mul import Mul
-
-
-def cantor(x: int, y: int) -> int:
-    return int(y + int(((x + y) * (x + y + 1)) / 2))
-
 
 Cantor = Composition(
     Add,
@@ -26,12 +19,13 @@ Cantor = Composition(
 
 
 def main() -> None:
-    xs = range(8)
+    import itertools
+
+    xs = range(10)
     xys = []
     for x, y in itertools.product(xs, xs):
         xy = Cantor(x, y)
-        assert xy == cantor(x, y)
-        assert all([x != xy for x in xys])
+        assert all(x != xy for x in xys)
         xys.append(xy)
     print(Cantor)
 

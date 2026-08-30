@@ -1,11 +1,7 @@
-import math
-
-from general_recursive_functions import Composition, Constant, Proj
+from general_recursive_functions import Composition, Proj
 from general_recursive_functions.examples.And import And
-from general_recursive_functions.examples.If import If
 from general_recursive_functions.examples.Not import Not
 from general_recursive_functions.examples.Or import Or
-
 
 Xor = Composition(
     Or,
@@ -21,10 +17,10 @@ Xor = Composition(
     ),
 )
 
-import itertools
-
 
 def main() -> None:
+    import itertools
+
     xs = [0, 1]
     for x, y in itertools.product(xs, xs):
         assert Xor(x, y) == (x ^ y)

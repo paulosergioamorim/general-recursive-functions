@@ -1,6 +1,5 @@
 from general_recursive_functions import Constant, Proj, Rho
 
-
 Pred = Rho(Constant(0, 0), Proj(2, 1))
 
 

@@ -1,6 +1,5 @@
 from general_recursive_functions import Proj, Rho
 
-
 If = Rho(Proj(2, 2), Proj(4, 3))
 
 

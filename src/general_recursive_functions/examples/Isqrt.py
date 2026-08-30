@@ -3,7 +3,6 @@ from general_recursive_functions.examples.Add import Add
 from general_recursive_functions.examples.Exp import Exp
 from general_recursive_functions.examples.Leq import Leq
 
-
 Isqrt = Rho(
     Constant(0, 0),
     Composition(

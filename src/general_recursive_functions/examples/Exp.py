@@ -1,7 +1,6 @@
 from general_recursive_functions import Composition, Constant, Proj, Rho
 from general_recursive_functions.examples.Mul import Mul
 
-
 Rexp = Rho(Constant(1, 1), Composition(Mul, Proj(3, 2), Proj(3, 3)))
 Exp = Composition(Rexp, Proj(2, 2), Proj(2, 1))
 

@@ -2,7 +2,6 @@ from general_recursive_functions import Composition
 from general_recursive_functions.examples.IsZero import IsZero
 from general_recursive_functions.examples.Mod2 import Mod2
 
-
 IsEven = Composition(IsZero, Mod2)
 
 

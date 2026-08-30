@@ -1,6 +1,5 @@
 from general_recursive_functions import Constant, Mu
 
-
 NotHalt = Mu(Constant(1, 1))
 
 

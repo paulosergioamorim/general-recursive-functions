@@ -1,7 +1,6 @@
 from general_recursive_functions import Composition, Proj, Rho
 from general_recursive_functions.examples.Pred import Pred
 
-
 Rsub = Rho(Proj(1, 1), Composition(Pred, Proj(3, 2)))
 Sub = Composition(Rsub, Proj(2, 2), Proj(2, 1))
 

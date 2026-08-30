@@ -1,6 +1,5 @@
 from general_recursive_functions import Composition, Proj, Rho, Successor
 
-
 Add = Rho(Proj(1, 1), Composition(Successor(), Proj(3, 2)))
 
 
