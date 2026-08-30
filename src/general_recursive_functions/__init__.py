@@ -30,8 +30,7 @@ class Successor(PrimitiveRecursive):
         self.ninputs = 1
 
     def __call__(self, x: int) -> int:
-        if __debug__:
-            assert x >= 0
+        assert x >= 0
         return x + 1
 
     def __repr__(self) -> str:
@@ -52,8 +51,7 @@ class Constant(PrimitiveRecursive):
         self.k = k
 
     def __call__(self, *xs: int) -> int:
-        if __debug__:
-            assert len(xs) == self.ninputs
+        assert len(xs) == self.ninputs
         return self.k
 
     def __repr__(self) -> str:
@@ -71,13 +69,12 @@ class Proj(PrimitiveRecursive):
         assert i >= 1 and i <= n
         self.ninputs = n
         self.i = i
+        self._idx = i - 1
 
     def __call__(self, *xs: int) -> int:
-        if __debug__:
-            assert len(xs) == self.ninputs
-        x = xs[self.i - 1]
-        if __debug__:
-            assert x >= 0
+        assert len(xs) == self.ninputs
+        x = xs[self._idx]
+        assert x >= 0
         return x
 
     def __repr__(self) -> str:
@@ -107,7 +104,7 @@ class Composition(GeneralRecursive):
     @staticmethod
     @lru_cache(maxsize=1024)
     def _eval(h: GeneralRecursive, gs: tuple[GeneralRecursive, ...], *xs: int) -> int:
-        args = tuple(g(*xs) for g in gs)
+        args = [g(*xs) for g in gs]
         return h(*args)
 
     def __call__(self, *xs: int) -> int:
@@ -165,9 +162,8 @@ class Rho(GeneralRecursive):
         return acc
 
     def __call__(self, *xs: int) -> int:
-        if __debug__:
-            assert len(xs) == self.ninputs
-            assert xs[0] >= 0
+        assert len(xs) == self.ninputs
+        assert xs[0] >= 0
         return Rho._eval(self.h, self.g, *xs)
 
     def __repr__(self) -> str:
@@ -199,7 +195,7 @@ class Mu(GeneralRecursive):
     @lru_cache(maxsize=1024)
     def _eval(f: GeneralRecursive, *xs: int) -> int:
         z = 0
-        while f(*(z, *xs)) != 0:
+        while f(z, *xs) != 0:
             z += 1
         return z
 
