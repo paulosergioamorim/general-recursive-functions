@@ -143,6 +143,13 @@ class Rho(GeneralRecursive):
         Implementation with loop instead pure recursion
         to avoid RecursionError with large entries. Both
         are equivalent.
+
+        Recursion based equivalent (non-static method):
+
+        return (
+            self.g(*xs[1:]) if xs[0] == 0 else
+            self.h(xs[0]-1, self(xs[0]-1, *xs[1:]), *xs[1:])
+        )
         """
         head = xs[0]
 
