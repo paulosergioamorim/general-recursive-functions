@@ -99,18 +99,19 @@ class Composition(GeneralRecursive):
     def __init__(self, h: GeneralRecursive, *gs: GeneralRecursive):
         assert h.ninputs >= 1
         assert len(gs) == h.ninputs
-        assert all([g.ninputs == gs[0].ninputs for g in gs])
+        assert all(g.ninputs == gs[0].ninputs for g in gs)
         self.h = h
         self.gs = gs
         self.ninputs = gs[0].ninputs
 
+    @staticmethod
     @lru_cache(maxsize=1024)
-    def _eval(self, *xs: int) -> int:
-        args = [g(*xs) for g in self.gs]
-        return self.h(*args)
+    def _eval(h: GeneralRecursive, gs: tuple[GeneralRecursive, ...], *xs: int) -> int:
+        args = tuple(g(*xs) for g in gs)
+        return h(*args)
 
     def __call__(self, *xs: int) -> int:
-        return self._eval(*xs)
+        return Composition._eval(self.h, self.gs, *xs)
 
     def __repr__(self) -> str:
         if len(self.gs) == 1:
@@ -119,7 +120,7 @@ class Composition(GeneralRecursive):
 
     def is_primitive_recursive(self) -> bool:
         return self.h.is_primitive_recursive() and all(
-            [g.is_primitive_recursive() for g in self.gs]
+            g.is_primitive_recursive() for g in self.gs
         )
 
 
@@ -138,37 +139,36 @@ class Rho(GeneralRecursive):
         self.h = h
         self.ninputs = g.ninputs + 1
 
+    @staticmethod
     @lru_cache(maxsize=1024)
-    def _eval(self, *xs: int) -> int:
+    def _eval(h: GeneralRecursive, g: GeneralRecursive, *xs: int) -> int:
         """
         Implementation with loop instead pure recursion
         to avoid RecursionError with large entries. Both
         are equivalent.
         """
-        if __debug__:
-            assert len(xs) == self.ninputs
         head = xs[0]
-        if __debug__:
-            assert head >= 0
-        h = self.h
 
         if len(xs) == 1:
             """
             g is a 0-ary function
             """
-            acc = self.g()
+            acc = g()
             for k in range(head):
                 acc = h(k, acc)
             return acc
 
         tail = xs[1:]
-        acc = self.g(*tail)
+        acc = g(*tail)
         for k in range(head):
             acc = h(k, acc, *tail)
         return acc
 
     def __call__(self, *xs: int) -> int:
-        return self._eval(*xs)
+        if __debug__:
+            assert len(xs) == self.ninputs
+            assert xs[0] >= 0
+        return Rho._eval(self.h, self.g, *xs)
 
     def __repr__(self) -> str:
         return f"\u03c1({self.g}, {self.h})"
@@ -195,16 +195,16 @@ class Mu(GeneralRecursive):
         self.f = f
         self.ninputs = f.ninputs - 1
 
+    @staticmethod
     @lru_cache(maxsize=1024)
-    def _eval(self, *xs: int) -> int:
+    def _eval(f: GeneralRecursive, *xs: int) -> int:
         z = 0
-        f = self.f
         while f(*(z, *xs)) != 0:
             z += 1
         return z
 
     def __call__(self, *xs: int) -> int:
-        return self._eval(*xs)
+        return Mu._eval(self.f, *xs)
 
     def __repr__(self) -> str:
         return f"\u00b5({self.f})"
