@@ -4,7 +4,7 @@ from functools import lru_cache
 class GeneralRecursive:
     ninputs: int
 
-    def __call__(self, *args, **kwds) -> int:
+    def __call__(self, *_args, **_kwds) -> int:
         raise NotImplementedError()
 
     def is_primitive_recursive(self) -> bool:
